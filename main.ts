@@ -65,7 +65,10 @@ const summary = {
   count: posts.length,
   firstPostId: posts[0].id.toString(),
   lastPostId: posts[posts.length - 1].id.toString(),
+  // X ids grow with time, so the span shows the four answers were made in
+  // one sitting rather than gathered across editions.
+  idSpan: (posts[posts.length - 1].id - posts[0].id).toString(),
 };
 writeFileSync(join(outputDir, "summary.json"), JSON.stringify(summary, null, 2) + "\n");
-console.log(`boost entry ready: ${summary.count} posts from @${summary.account}`);
+console.log(`boost entry ready: ${summary.count} posts from @${summary.account}, id span ${summary.idSpan}`);
 for (const post of posts) console.log(`- ${post.url}`);
